@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  height:100vh;
+  background: linear-gradient(to bottom,#0f2027,#203a43,#2c5364);
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  text-align:center;
+}
+.container{
+  position:relative;
+  top:20%;
+  z-index:2;
+}
+h1{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+p{
+  font-size:1.2rem;
+  margin-bottom:20px;
+}
+button{
+  padding:12px 25px;
+  font-size:1.1rem;
+  background:#e63946;
+  border:none;
+  border-radius:30px;
+  color:white;
+  cursor:pointer;
+}
+.tree{
+  font-size:6rem;
+  margin-bottom:10px;
+}
+.snow{
+  position:absolute;
+  top:-10px;
+  color:white;
+  font-size:1em;
+  animation: fall linear infinite;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="tree">🎄</div>
+  <h1>Merry Christmas</h1>
+  <p>Chúc bạn Giáng Sinh an lành & ấm áp ❄️</p>
+  <button onclick="playMusic()">🎵 Phát nhạc</button>
+</div>
+
+<audio id="music">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+// tuyết rơi
+for(let i=0;i<50;i++){
+  let snow=document.createElement("div");
+  snow.className="snow";
+  snow.innerHTML="❄";
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.animationDuration=3+Math.random()*5+"s";
+  snow.style.opacity=Math.random();
+  snow.style.fontSize=10+Math.random()*20+"px";
+  document.body.appendChild(snow);
+}
+
+function playMusic(){
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
